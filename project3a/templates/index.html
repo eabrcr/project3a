@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Stock Visualizer</title>
+</head>
+<body>
+    <h1>Stock Data Visualizer</h1>
+
+    <form method="POST">
+        <div>
+            <label for="symbol">Stock Symbol:</label>
+            <select name="symbol" id="symbol">
+                <option value="">-- Select a symbol --</option>
+                {% for sym in symbols %}
+                    <option value="{{ sym }}" {% if sym == selected_symbol %}selected{% endif %}>
+                        {{ sym }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label for="chart_type">Chart Type:</label>
+            <select name="chart_type" id="chart_type">
+                <option value="line" {% if selected_chart_type == "line" %}selected{% endif %}>Line</option>
+                <option value="bar" {% if selected_chart_type == "bar" %}selected{% endif %}>Bar</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="function">Time Series:</label>
+            <select name="function" id="function">
+                <option value="TIME_SERIES_DAILY">Daily</option>
+                <option value="TIME_SERIES_WEEKLY">Weekly</option>
+                <option value="TIME_SERIES_MONTHLY">Monthly</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="begin_date">Begin Date:</label>
+            <input type="date" name="begin_date" value="{{ begin_date }}">
+        </div>
+
+        <div>
+            <label for="end_date">End Date:</label>
+            <input type="date" name="end_date" value="{{ end_date }}">
+        </div>
+
+        <button type="submit">Generate Chart</button>
+
+        {% if error_message %}
+            <p style="color: red;">{{ error_message }}</p>
+        {% endif %}
+    </form>
+
+    {% if chart_image %}
+        <h2>Chart</h2>
+        <img src="data:image/png;base64,{{ chart_image }}" alt="Stock Chart">
+    {% endif %}
+</body>
+</html>
